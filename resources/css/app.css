@@ -1,11 +1,468 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Custom Fonts */
+@font-face {
+    font-family: 'Doto';
+    src: url('../fonts/Doto.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-optical-sizing: auto;
+    font-display: swap;
+}
+
+/* Set Doto as default font globally */
+@layer base {
+    body {
+        font-family: 'Doto', sans-serif;
+        font-optical-sizing: auto;
+    }
+}
+
+/* Doto Font Utilities */
+@layer utilities {
+    .font-doto {
+        font-family: 'Doto', sans-serif;
+        font-optical-sizing: auto;
+    }
+    
+    .doto-rond-0 {
+        font-variation-settings: "ROND" 0;
+    }
+    
+    .doto-rond-50 {
+        font-variation-settings: "ROND" 50;
+    }
+    
+    .doto-rond-100 {
+        font-variation-settings: "ROND" 100;
+    }
+}
+
+/* Animated Gradient Border for Navbar */
+@keyframes gradient-border {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulse-glow-navbar {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(140, 0, 255, 0.3), 0 0 40px rgba(140, 0, 255, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(140, 0, 255, 0.5), 0 0 60px rgba(140, 0, 255, 0.3);
+    }
+}
+
+.navbar-gradient-border {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        rgba(140, 0, 255, 0) 0%, 
+        rgba(140, 0, 255, 0.5) 25%, 
+        rgba(140, 0, 255, 1) 50%, 
+        rgba(140, 0, 255, 0.5) 75%, 
+        rgba(140, 0, 255, 0) 100%);
+    background-size: 200% 100%;
+    animation: gradient-border 3s ease infinite;
+}
+
+.navbar-glass {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(140, 0, 255, 0.2);
+}
+
+.navbar-pulse-glow {
+    animation: pulse-glow-navbar 2s ease-in-out infinite;
+}
+
+/* Scroll Snap */
+.snap-y {
+    scroll-snap-type: y mandatory;
+}
+
+.snap-start {
+    scroll-snap-align: start;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #000000;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1a1a1a;
+}
+
+/* Modal Scrollbar - Thin and subtle, only visible on hover */
+.modal-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(140, 0, 255, 0.2);
+    border-radius: 3px;
+    transition: background 0.2s ease;
+}
+
+.modal-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(140, 0, 255, 0.5);
+}
+
+/* Firefox scrollbar styling */
+.modal-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(140, 0, 255, 0.2) transparent;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.95;
+        transform: scale(1.02);
+    }
+}
+
+/* Pulsating glow for headings */
+@keyframes pulse-glow-heading {
+    0%, 100% {
+        text-shadow: 
+            0 0 20px rgba(140, 0, 255, 0.6),
+            0 0 40px rgba(140, 0, 255, 0.4),
+            0 0 60px rgba(140, 0, 255, 0.3);
+    }
+    50% {
+        text-shadow: 
+            0 0 30px rgba(140, 0, 255, 0.8),
+            0 0 60px rgba(140, 0, 255, 0.6),
+            0 0 90px rgba(140, 0, 255, 0.4);
+    }
+}
+
+/* Subtle pulsating background light */
+@keyframes pulse-glow-subtle {
+    0%, 100% {
+        opacity: 0.08;
+    }
+    50% {
+        opacity: 0.15;
+    }
+}
+
+@keyframes bounce-arrow {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+    50% {
+        transform: translate(-50%, 10px);
+    }
+}
+
+.fade-in {
+    opacity: 1 !important;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-bounce-arrow {
+    animation: bounce-arrow 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow-heading {
+    animation: pulse-glow-heading 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow-subtle {
+    animation: pulse-glow-subtle 3s ease-in-out infinite;
+}
+
+/* Random pop-up animation - faster */
+@keyframes pop-up-random {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(20px);
+    }
+    60% {
+        transform: scale(1.05) translateY(-5px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.pop-up-random {
+    animation: pop-up-random 0.4s ease-out forwards;
+    opacity: 0;
+}
+
+/* Slide in animations */
+@keyframes slide-in-left {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slide-in-right {
+    0% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-left {
+    animation: slide-in-left 0.6s ease-out forwards;
+}
+
+.slide-in-right {
+    animation: slide-in-right 0.6s ease-out forwards;
+}
+
+/* Card tilt effect on hover */
+.card-tilt {
+    transition: transform 0.3s ease-out;
+    transform-style: preserve-3d;
+}
+
+.card-tilt:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) scale(1.02);
+}
+
+/* Neon blinking fade-in animation */
+@keyframes neon-fade-in {
+    0% {
+        opacity: 0;
+        filter: brightness(0);
+    }
+    20% {
+        opacity: 0.3;
+        filter: brightness(0.5);
+    }
+    40% {
+        opacity: 0.6;
+        filter: brightness(1.2);
+    }
+    60% {
+        opacity: 0.8;
+        filter: brightness(0.8);
+    }
+    80% {
+        opacity: 0.9;
+        filter: brightness(1.1);
+    }
+    100% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+.neon-fade-in {
+    animation: neon-fade-in 1.5s ease-in-out forwards;
+    opacity: 0;
+}
+
+/* Typing cursor animation */
+@keyframes blink-cursor {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+.typing-cursor {
+    animation: blink-cursor 1s step-end infinite;
+}
+
+/* Error Modal Animations */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modal-slide-in {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
+}
+
+.animate-modal-slide-in {
+    animation: modal-slide-in 0.4s ease-out forwards;
+}
+
+/* Glitch/Scan Reveal Animation */
+@keyframes glitch-scan-reveal {
+    0% {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+        filter: blur(10px) brightness(0);
+    }
+    10% {
+        opacity: 0.3;
+        clip-path: inset(0 90% 0 0);
+        filter: blur(8px) brightness(0.3);
+    }
+    20% {
+        opacity: 0.5;
+        clip-path: inset(0 70% 0 0);
+        filter: blur(6px) brightness(0.6);
+        transform: translateX(-2px);
+    }
+    30% {
+        opacity: 0.7;
+        clip-path: inset(0 50% 0 0);
+        filter: blur(4px) brightness(0.8);
+        transform: translateX(2px);
+    }
+    40% {
+        opacity: 0.8;
+        clip-path: inset(0 30% 0 0);
+        filter: blur(2px) brightness(1.2);
+        transform: translateX(-1px);
+    }
+    50% {
+        opacity: 0.9;
+        clip-path: inset(0 10% 0 0);
+        filter: blur(1px) brightness(1.5);
+        transform: translateX(1px);
+    }
+    60% {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        filter: blur(0px) brightness(1.2);
+        transform: translateX(0);
+    }
+    65% {
+        filter: brightness(1.5) saturate(1.2);
+        transform: translateX(-1px);
+    }
+    70% {
+        filter: brightness(1) saturate(1);
+        transform: translateX(1px);
+    }
+    75% {
+        filter: brightness(1.3) saturate(1.1);
+        transform: translateX(-0.5px);
+    }
+    80% {
+        filter: brightness(1) saturate(1);
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        filter: blur(0px) brightness(1) saturate(1);
+        transform: translateX(0);
+    }
+}
+
+@keyframes scan-line {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(500%);
+        opacity: 0;
+    }
+}
+
+.glitch-scan-reveal {
+    position: relative;
+    animation: glitch-scan-reveal 1.2s ease-out forwards;
+    opacity: 0;
+}
+
+.glitch-scan-reveal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(140, 0, 255, 0.8),
+        rgba(62, 199, 11, 0.6),
+        rgba(140, 0, 255, 0.8),
+        transparent
+    );
+    box-shadow: 0 0 10px rgba(140, 0, 255, 0.8);
+    animation: scan-line 1.2s ease-out;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Deezer Embed Styling (if needed in future) */
+iframe[src*="deezer.com"] {
+    border-radius: 8px;
+    border: 1px solid rgba(140, 0, 255, 0.3);
+    box-shadow: 0 0 10px rgba(140, 0, 255, 0.2);
 }

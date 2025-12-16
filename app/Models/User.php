@@ -4,6 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -21,6 +23,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'favorite_song_id',
+        'favorite_song_note',
     ];
 
     /**
@@ -44,5 +48,37 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get the user's favorite song.
+     */
+    public function favoriteSong(): BelongsTo
+    {
+        return $this->belongsTo(Song::class, 'favorite_song_id');
+    }
+
+    /**
+     * Get the songs the user has liked.
+     */
+    public function likedSongs(): BelongsToMany
+    {
+        return $this->belongsToMany(Song::class, 'song_user')->withTimestamps();
+    }
+
+    /**
+     * Get the users that this user has liked.
+     */
+    public function likedUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'user_likes', 'user_id', 'liked_user_id')->withTimestamps();
+    }
+
+    /**
+     * Get the users that have liked this user.
+     */
+    public function likedByUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'user_likes', 'liked_user_id', 'user_id')->withTimestamps();
     }
 }
