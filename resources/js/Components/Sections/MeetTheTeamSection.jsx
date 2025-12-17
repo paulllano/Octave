@@ -93,13 +93,19 @@ export default function MeetTheTeamSection() {
             className="snap-start min-h-screen flex items-center justify-center bg-black px-6 py-20 relative overflow-hidden"
         >
             {/* Subtle divider glow line */}
-            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-[#8C00FF] to-transparent opacity-30"></div>
+            <div 
+                className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent to-transparent opacity-30"
+                style={{
+                    background: `linear-gradient(to right, transparent, #8C00FF, transparent)`,
+                }}
+            ></div>
 
             {/* Pulsating background light */}
             <div 
-                className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] bg-[#8C00FF] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle"
+                className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle"
                 style={{
                     transform: 'translate(-50%, -50%)',
+                    backgroundColor: '#8C00FF',
                 }}
             ></div>
 
@@ -109,10 +115,10 @@ export default function MeetTheTeamSection() {
                     style={{
                         textShadow: `
                             0 0 10px rgba(140, 0, 255, 0.8),
-                            0 0 20px rgba(140, 0, 255, 0.6),
-                            0 0 30px rgba(140, 0, 255, 0.4),
-                            0 0 40px rgba(140, 0, 255, 0.3),
-                            0 0 60px rgba(140, 0, 255, 0.2)
+                            0 0 20px rgba(140, 0, 255, 0.8),
+                            0 0 30px rgba(140, 0, 255, 0.8),
+                            0 0 40px rgba(140, 0, 255, 0.8),
+                            0 0 60px rgba(140, 0, 255, 0.8)
                         `,
                         fontFamily: 'Doto, sans-serif',
                     }}
@@ -124,9 +130,9 @@ export default function MeetTheTeamSection() {
                     style={{
                         textShadow: `
                             0 0 10px rgba(140, 0, 255, 0.8),
-                            0 0 20px rgba(140, 0, 255, 0.6),
-                            0 0 30px rgba(140, 0, 255, 0.4),
-                            0 0 40px rgba(140, 0, 255, 0.3)
+                            0 0 20px rgba(140, 0, 255, 0.8),
+                            0 0 30px rgba(140, 0, 255, 0.8),
+                            0 0 40px rgba(140, 0, 255, 0.8)
                         `,
                     }}
                 >
@@ -148,18 +154,38 @@ export default function MeetTheTeamSection() {
                                 onMouseLeave={() => handleCardMouseLeave(index)}
                                 className={`relative border-2 rounded-lg p-6 transition-all duration-300 cursor-pointer ${
                                     selectedIndex === index
-                                        ? 'border-[#8C00FF] bg-[#8C00FF]/10 shadow-[0_0_30px_rgba(140,0,255,0.5)]'
-                                        : 'border-[#8C00FF]/30 bg-black/50 hover:border-[#8C00FF]/50 hover:bg-[#8C00FF]/5'
+                                        ? 'bg-black/50'
+                                        : 'bg-black/50'
                                 } ${isVisible ? (isLeft ? 'slide-in-left' : 'slide-in-right') : 'opacity-0'}`}
                                 style={{
                                     animationDelay: `${index * 0.15}s`,
                                     transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)${tilt.rotateX !== 0 || tilt.rotateY !== 0 ? ' scale(1.02)' : ''}`,
                                     transition: 'transform 0.1s ease-out',
+                                    borderColor: selectedIndex === index ? '#8C00FF' : 'rgba(140, 0, 255, 0.3)',
+                                    backgroundColor: selectedIndex === index ? 'rgba(140, 0, 255, 0.1)' : 'rgba(0, 0, 0, 0.5)',
+                                    boxShadow: selectedIndex === index ? '0 0 50px rgba(140, 0, 255, 0.5)' : 'none',
+                                }}
+                                onMouseEnter={(e) => {
+                                    if (selectedIndex !== index) {
+                                        e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                        e.currentTarget.style.backgroundColor = 'rgba(140, 0, 255, 0.1)';
+                                    }
+                                }}
+                                onMouseLeave={(e) => {
+                                    if (selectedIndex !== index) {
+                                        e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                        e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+                                    }
                                 }}
                             >
                                 {/* Glow effect when selected */}
                                 {selectedIndex === index && (
-                                    <div className="absolute inset-0 rounded-lg bg-[#8C00FF]/10 pointer-events-none animate-pulse"></div>
+                                    <div 
+                                        className="absolute inset-0 rounded-lg pointer-events-none animate-pulse"
+                                        style={{
+                                            backgroundColor: 'rgba(140, 0, 255, 0.1)',
+                                        }}
+                                    ></div>
                                 )}
 
                                 {/* Member Card */}
@@ -204,9 +230,9 @@ export default function MeetTheTeamSection() {
                                         style={{
                                             textShadow: `
                                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                                0 0 20px rgba(140, 0, 255, 0.6),
-                                                0 0 30px rgba(140, 0, 255, 0.4),
-                                                0 0 40px rgba(140, 0, 255, 0.3)
+                                                0 0 20px rgba(140, 0, 255, 0.8),
+                                                0 0 30px rgba(140, 0, 255, 0.8),
+                                                0 0 40px rgba(140, 0, 255, 0.8)
                                             `,
                                         }}
                                     >
@@ -217,9 +243,9 @@ export default function MeetTheTeamSection() {
                                         style={{
                                             textShadow: `
                                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                                0 0 20px rgba(140, 0, 255, 0.6),
-                                                0 0 30px rgba(140, 0, 255, 0.4),
-                                                0 0 40px rgba(140, 0, 255, 0.3)
+                                                0 0 20px rgba(140, 0, 255, 0.8),
+                                                0 0 30px rgba(140, 0, 255, 0.8),
+                                                0 0 40px rgba(140, 0, 255, 0.8)
                                             `,
                                         }}
                                     >

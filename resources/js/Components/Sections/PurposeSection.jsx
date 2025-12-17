@@ -91,13 +91,19 @@ export default function PurposeSection() {
             className="snap-start min-h-screen flex items-center justify-center bg-black px-4 relative overflow-hidden"
         >
             {/* Subtle divider glow line */}
-            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-[#8C00FF] to-transparent opacity-30"></div>
+            <div 
+                className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent to-transparent opacity-30"
+                style={{
+                    background: `linear-gradient(to right, transparent, #8C00FF, transparent)`,
+                }}
+            ></div>
 
             {/* Pulsating background light underneath text */}
             <div 
-                className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] bg-[#8C00FF] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle"
+                className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle"
                 style={{
                     transform: 'translate(-50%, -50%)',
+                    backgroundColor: '#8C00FF',
                 }}
             ></div>
 
@@ -111,16 +117,21 @@ export default function PurposeSection() {
                             animationDelay: isVisible ? `${delays.background}s` : '0s',
                             textShadow: `
                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                0 0 20px rgba(140, 0, 255, 0.6),
-                                0 0 30px rgba(140, 0, 255, 0.4),
-                                0 0 40px rgba(140, 0, 255, 0.3),
-                                0 0 60px rgba(140, 0, 255, 0.2)
+                                0 0 20px rgba(140, 0, 255, 0.8),
+                                0 0 30px rgba(140, 0, 255, 0.8),
+                                0 0 40px rgba(140, 0, 255, 0.8),
+                                0 0 60px rgba(140, 0, 255, 0.8)
                             `,
                         }}
                     >
                         Background
                     </h2>
-                    <div className="w-24 h-1 bg-[#8C00FF] mx-auto opacity-50"></div>
+                    <div 
+                        className="w-24 h-1 mx-auto opacity-50"
+                        style={{
+                            backgroundColor: '#8C00FF',
+                        }}
+                    ></div>
                 </div>
 
                 {/* Main Content */}
@@ -132,9 +143,9 @@ export default function PurposeSection() {
                                 animationDelay: isVisible ? `${delays.octave}s` : '0s',
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         >
@@ -149,9 +160,9 @@ export default function PurposeSection() {
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         />
@@ -166,9 +177,9 @@ export default function PurposeSection() {
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         />
@@ -181,9 +192,9 @@ export default function PurposeSection() {
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         />
@@ -191,17 +202,22 @@ export default function PurposeSection() {
                 </div>
 
                 {/* Purpose Statement */}
-                <div className="mt-16 pt-12 border-t border-[#8C00FF]/20">
+                <div 
+                    className="mt-16 pt-12 border-t"
+                    style={{
+                        borderColor: 'rgba(140, 0, 255, 0.3)',
+                    }}
+                >
                     <h3
                         className={`text-3xl md:text-4xl font-bold mb-6 animate-pulse-glow-heading text-white ${isVisible ? 'pop-up-random' : 'opacity-0'}`}
                         style={{
                             animationDelay: isVisible ? `${delays.purpose}s` : '0s',
                             textShadow: `
                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                0 0 20px rgba(140, 0, 255, 0.6),
-                                0 0 30px rgba(140, 0, 255, 0.4),
-                                0 0 40px rgba(140, 0, 255, 0.3),
-                                0 0 60px rgba(140, 0, 255, 0.2)
+                                0 0 20px rgba(140, 0, 255, 0.8),
+                                0 0 30px rgba(140, 0, 255, 0.8),
+                                0 0 40px rgba(140, 0, 255, 0.8),
+                                0 0 60px rgba(140, 0, 255, 0.8)
                             `,
                         }}
                     >
@@ -216,9 +232,9 @@ export default function PurposeSection() {
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         />
@@ -231,9 +247,9 @@ export default function PurposeSection() {
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         />
@@ -246,9 +262,9 @@ export default function PurposeSection() {
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         />

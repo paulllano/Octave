@@ -24,10 +24,41 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
     const previousLikedColorsRef = useRef([]);
 
     // Color processing helpers
-    const toRgba = (rgbString, alpha, fallback = 'rgba(140,0,255,0.6)') => {
-        if (!rgbString) return fallback;
+    const toRgba = (rgbString, alpha, fallback = null) => {
+        if (!rgbString) {
+            // Use CSS variable as fallback
+            if (fallback) return fallback;
+            if (typeof window !== 'undefined' && document && document.documentElement) {
+                try {
+                    const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim() || '#8C00FF';
+                    const hex = primaryColor.replace('#', '');
+                    const r = parseInt(hex.substr(0, 2), 16);
+                    const g = parseInt(hex.substr(2, 2), 16);
+                    const b = parseInt(hex.substr(4, 2), 16);
+                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                } catch (e) {
+                    return `rgba(140, 0, 255, ${alpha})`;
+                }
+            }
+            return `rgba(140, 0, 255, ${alpha})`;
+        }
         const match = rgbString.match(/rgb\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)\)/i);
-        if (!match) return fallback;
+        if (!match) {
+            if (fallback) return fallback;
+            if (typeof window !== 'undefined' && document && document.documentElement) {
+                try {
+                    const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim() || '#8C00FF';
+                    const hex = primaryColor.replace('#', '');
+                    const r = parseInt(hex.substr(0, 2), 16);
+                    const g = parseInt(hex.substr(2, 2), 16);
+                    const b = parseInt(hex.substr(4, 2), 16);
+                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                } catch (e) {
+                    return `rgba(140, 0, 255, ${alpha})`;
+                }
+            }
+            return `rgba(140, 0, 255, ${alpha})`;
+        }
         const [, r, g, b] = match;
         return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     };
@@ -94,7 +125,28 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
         let candidate = palette[0];
         if (isTooBright(candidate) && palette[1] && !isTooBright(palette[1])) candidate = palette[1];
         else if (isTooBright(candidate) && palette[2]) candidate = palette[2];
-        if (!candidate) candidate = 'rgb(140, 0, 255)';
+        if (!candidate) {
+            // Use CSS variable for default purple
+            if (typeof window !== 'undefined' && document && document.documentElement) {
+                try {
+                    const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
+                    if (primaryColor) {
+                        // Convert hex to rgb if needed
+                        const hex = primaryColor.replace('#', '');
+                        const r = parseInt(hex.substr(0, 2), 16);
+                        const g = parseInt(hex.substr(2, 2), 16);
+                        const b = parseInt(hex.substr(4, 2), 16);
+                        candidate = `rgb(${r}, ${g}, ${b})`;
+                    } else {
+                        candidate = 'rgb(140, 0, 255)';
+                    }
+                } catch (e) {
+                    candidate = 'rgb(140, 0, 255)';
+                }
+            } else {
+                candidate = 'rgb(140, 0, 255)';
+            }
+        }
         return boostColor(candidate, 1.05);
     };
 
@@ -303,8 +355,8 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                         <div className="text-white font-bold" style={{
                             textShadow: `
                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                0 0 20px rgba(140, 0, 255, 0.6),
-                                0 0 30px rgba(140, 0, 255, 0.4)
+                                0 0 20px rgba(140, 0, 255, 0.8),
+                                0 0 30px rgba(140, 0, 255, 0.8)
                             `,
                         }}>
                             Loading...
@@ -325,8 +377,8 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                             className="flex items-center gap-4 pb-4 border-b flex-shrink-0 transition-all duration-700"
                             style={{
                                 borderColor: displayedFavoriteColors.length 
-                                    ? toRgba(pickGlowColor(displayedFavoriteColors), 0.3, 'rgba(140,0,255,0.3)')
-                                    : 'rgba(140,0,255,0.3)',
+                                    ? toRgba(pickGlowColor(displayedFavoriteColors), 0.3)
+                                    : 'rgba(140, 0, 255, 0.3)',
                             }}
                         >
                             <div
@@ -338,8 +390,8 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                     color: 'white',
                                     textShadow: '0 0 10px rgba(255, 255, 255, 0.5)',
                                     boxShadow: displayedFavoriteColors.length > 0
-                                        ? `0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.4, 'rgba(140,0,255,0.4)')}`
-                                        : '0 0 20px rgba(140,0,255,0.4)',
+                                        ? `0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.4)}`
+                                        : '0 0 20px rgba(140, 0, 255, 0.3)',
                                 }}
                             >
                                 {user.name.charAt(0).toUpperCase()}
@@ -351,16 +403,16 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                         style={{
                                             textShadow: displayedFavoriteColors.length > 0
                                                 ? `
-                                                    0 0 10px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.8, 'rgba(140,0,255,0.8)')},
-                                                    0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.6, 'rgba(140,0,255,0.6)')},
-                                                    0 0 30px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.4, 'rgba(140,0,255,0.4)')},
-                                                    0 0 40px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.3, 'rgba(140,0,255,0.3)')}
+                                                    0 0 10px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.8, 'rgba(140, 0, 255, 0.8)')},
+                                                    0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.6, 'rgba(140, 0, 255, 0.8)')},
+                                                    0 0 30px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.4, 'rgba(140, 0, 255, 0.8)')},
+                                                    0 0 40px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.3, 'rgba(140, 0, 255, 0.8)')}
                                                 `
                                                 : `
                                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                                    0 0 40px rgba(140, 0, 255, 0.8)
                                                 `,
                                         }}
                                     >
@@ -406,8 +458,8 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                 className="border-2 rounded-lg p-6 transition-all duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)]"
                                 style={{
                                     borderColor: displayedFavoriteColors.length 
-                                        ? toRgba(pickGlowColor(displayedFavoriteColors), 0.7, 'rgba(140,0,255,0.4)')
-                                        : 'rgba(140,0,255,0.3)',
+                                        ? toRgba(pickGlowColor(displayedFavoriteColors), 0.7)
+                                        : 'rgba(140, 0, 255, 0.3)',
                                     background: displayedFavoriteColors.length
                                         ? `
                                             radial-gradient(circle at 20% 20%, ${toRgba(boostColor(displayedFavoriteColors[0] || 'rgb(140,0,255)', 1.1), 0.35)}, transparent 55%),
@@ -421,8 +473,8 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                           `
                                         : 'linear-gradient(135deg, rgba(12,12,12,0.9), rgba(28,28,28,0.85))',
                                     boxShadow: displayedFavoriteColors.length > 0
-                                        ? `0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.15, 'rgba(140,0,255,0.15)')}`
-                                        : '0 0 20px rgba(140,0,255,0.15)',
+                                        ? `0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.15)}`
+                                        : '0 0 20px rgba(140, 0, 255, 0.3)',
                                 }}
                             >
                                 <h3 
@@ -430,14 +482,14 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                     style={{
                                         textShadow: displayedFavoriteColors.length > 0
                                             ? `
-                                                0 0 10px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.8, 'rgba(140,0,255,0.8)')},
-                                                0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.6, 'rgba(140,0,255,0.6)')},
-                                                0 0 30px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.4, 'rgba(140,0,255,0.4)')}
+                                                0 0 10px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.8)},
+                                                0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.6)},
+                                                0 0 30px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.4)}
                                             `
                                             : `
                                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                                0 0 20px rgba(140, 0, 255, 0.6),
-                                                0 0 30px rgba(140, 0, 255, 0.4)
+                                                0 0 20px rgba(140, 0, 255, 0.8),
+                                                0 0 30px rgba(140, 0, 255, 0.8)
                                             `,
                                     }}
                                 >
@@ -452,11 +504,11 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                             className="w-24 h-24 rounded-lg object-cover border-2 transition-all duration-700"
                                             style={{
                                                 borderColor: displayedFavoriteColors.length > 0
-                                                    ? toRgba(pickGlowColor(displayedFavoriteColors), 0.7, 'rgba(140,0,255,0.7)')
+                                                    ? toRgba(pickGlowColor(displayedFavoriteColors), 0.7)
                                                     : '#8C00FF',
                                                 boxShadow: displayedFavoriteColors.length > 0
-                                                    ? `0 0 18px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.35, 'rgba(140,0,255,0.35)')}`
-                                                    : '0 0 18px rgba(140,0,255,0.35)',
+                                                    ? `0 0 18px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.35)}`
+                                                    : '0 0 20px rgba(140, 0, 255, 0.3)',
                                             }}
                                         />
                                     )}
@@ -466,12 +518,12 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                             style={{
                                                 textShadow: displayedFavoriteColors.length > 0
                                                     ? `
-                                                        0 0 10px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.8, 'rgba(140,0,255,0.8)')},
-                                                        0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.6, 'rgba(140,0,255,0.6)')}
+                                                        0 0 10px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.8)},
+                                                        0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.6)}
                                                     `
                                                     : `
                                                         0 0 10px rgba(140, 0, 255, 0.8),
-                                                        0 0 20px rgba(140, 0, 255, 0.6)
+                                                        0 0 20px rgba(140, 0, 255, 0.8)
                                                     `,
                                             }}
                                         >
@@ -490,8 +542,8 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                         className="mt-4 pt-4 border-t transition-all duration-700"
                                         style={{
                                             borderColor: displayedFavoriteColors.length > 0
-                                                ? toRgba(pickGlowColor(displayedFavoriteColors), 0.2, 'rgba(140,0,255,0.2)')
-                                                : 'rgba(140,0,255,0.2)',
+                                                ? toRgba(pickGlowColor(displayedFavoriteColors), 0.2)
+                                                : 'rgba(140, 0, 255, 0.3)',
                                         }}
                                     >
                                         <p 
@@ -499,12 +551,12 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                             style={{
                                                 textShadow: displayedFavoriteColors.length > 0
                                                     ? `
-                                                        0 0 10px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.8, 'rgba(140,0,255,0.8)')},
-                                                        0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.6, 'rgba(140,0,255,0.6)')}
+                                                        0 0 10px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.8)},
+                                                        0 0 20px ${toRgba(pickGlowColor(displayedFavoriteColors), 0.6)}
                                                     `
                                                     : `
                                                         0 0 10px rgba(140, 0, 255, 0.8),
-                                                        0 0 20px rgba(140, 0, 255, 0.6)
+                                                        0 0 20px rgba(140, 0, 255, 0.8)
                                                     `,
                                             }}
                                         >
@@ -532,8 +584,8 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                 className="border-2 rounded-lg p-6 transition-all duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)]"
                                 style={{
                                     borderColor: displayedLikedColors.length 
-                                        ? toRgba(pickGlowColor(displayedLikedColors), 0.7, 'rgba(140,0,255,0.4)')
-                                        : 'rgba(140,0,255,0.3)',
+                                        ? toRgba(pickGlowColor(displayedLikedColors), 0.7)
+                                        : 'rgba(140, 0, 255, 0.3)',
                                     background: displayedLikedColors.length
                                         ? `
                                             radial-gradient(circle at 20% 20%, ${toRgba(boostColor(displayedLikedColors[0] || 'rgb(140,0,255)', 1.1), 0.35)}, transparent 55%),
@@ -547,8 +599,8 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                           `
                                         : 'linear-gradient(135deg, rgba(12,12,12,0.9), rgba(28,28,28,0.85))',
                                     boxShadow: displayedLikedColors.length > 0
-                                        ? `0 0 20px ${toRgba(pickGlowColor(displayedLikedColors), 0.15, 'rgba(140,0,255,0.15)')}`
-                                        : '0 0 20px rgba(140,0,255,0.15)',
+                                        ? `0 0 20px ${toRgba(pickGlowColor(displayedLikedColors), 0.15)}`
+                                        : '0 0 20px rgba(140, 0, 255, 0.3)',
                                 }}
                             >
                                 <h3 
@@ -556,14 +608,14 @@ export default function UserProfileModal({ userId, isOpen, onClose, onUserLiked,
                                     style={{
                                         textShadow: displayedLikedColors.length > 0
                                             ? `
-                                                0 0 10px ${toRgba(pickGlowColor(displayedLikedColors), 0.8, 'rgba(140,0,255,0.8)')},
-                                                0 0 20px ${toRgba(pickGlowColor(displayedLikedColors), 0.6, 'rgba(140,0,255,0.6)')},
-                                                0 0 30px ${toRgba(pickGlowColor(displayedLikedColors), 0.4, 'rgba(140,0,255,0.4)')}
+                                                0 0 10px ${toRgba(pickGlowColor(displayedLikedColors), 0.8)},
+                                                0 0 20px ${toRgba(pickGlowColor(displayedLikedColors), 0.6)},
+                                                0 0 30px ${toRgba(pickGlowColor(displayedLikedColors), 0.4)}
                                             `
                                             : `
                                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                                0 0 20px rgba(140, 0, 255, 0.6),
-                                                0 0 30px rgba(140, 0, 255, 0.4)
+                                                0 0 20px rgba(140, 0, 255, 0.8),
+                                                0 0 30px rgba(140, 0, 255, 0.8)
                                             `,
                                     }}
                                 >

@@ -6,6 +6,11 @@
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
 
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="{{ asset('images/octave_logo.png') }}">
+        <link rel="shortcut icon" type="image/png" href="{{ asset('images/octave_logo.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/octave_logo.png') }}">
+
         <!-- Scripts -->
         @routes
         @viteReactRefresh

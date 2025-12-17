@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* CSS Variables for Dynamic Theming */
+:root {
+    --primary-color: #8C00FF;
+    --primary-rgb: 140, 0, 255;
+    --primary-glow: rgba(140, 0, 255, 0.8);
+    --primary-glow-strong: rgba(140, 0, 255, 1);
+    --primary-border: rgba(140, 0, 255, 0.3);
+    --primary-border-hover: rgba(140, 0, 255, 0.5);
+    --primary-bg: rgba(140, 0, 255, 0.1);
+    --primary-bg-hover: rgba(140, 0, 255, 0.2);
+    --primary-shadow: 0 0 20px rgba(140, 0, 255, 0.3);
+    --primary-shadow-strong: 0 0 50px rgba(140, 0, 255, 0.5);
+}
+
 /* Smooth Scrolling */
 html {
     scroll-behavior: smooth;
@@ -60,10 +74,10 @@ html {
 
 @keyframes pulse-glow-navbar {
     0%, 100% {
-        box-shadow: 0 0 20px rgba(140, 0, 255, 0.3), 0 0 40px rgba(140, 0, 255, 0.2);
+        box-shadow: 0 0 20px var(--primary-shadow), 0 0 40px var(--primary-shadow);
     }
     50% {
-        box-shadow: 0 0 30px rgba(140, 0, 255, 0.5), 0 0 60px rgba(140, 0, 255, 0.3);
+        box-shadow: 0 0 30px var(--primary-shadow-strong), 0 0 60px var(--primary-shadow-strong);
     }
 }
 

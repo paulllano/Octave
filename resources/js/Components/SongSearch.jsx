@@ -8,6 +8,7 @@ export default function SongSearch({ onSongSelect, onSetFavorite, onLike, curren
     const [query, setQuery] = useState('');
     const [songs, setSongs] = useState([]);
     const [isSearching, setIsSearching] = useState(false);
+    const [hasSearched, setHasSearched] = useState(false);
     const [showConfirmModal, setShowConfirmModal] = useState(false);
     const [pendingSong, setPendingSong] = useState(null);
 
@@ -65,6 +66,7 @@ export default function SongSearch({ onSongSelect, onSetFavorite, onLike, curren
         if (!query.trim()) return;
 
         setIsSearching(true);
+        setHasSearched(true);
         
         try {
             const response = await axios.get(route('songs.search'), {
@@ -154,12 +156,31 @@ export default function SongSearch({ onSongSelect, onSetFavorite, onLike, curren
                     <TextInput
                         type="text"
                         value={query}
-                        onChange={(e) => setQuery(e.target.value)}
+                        onChange={(e) => {
+                            setQuery(e.target.value);
+                            // Reset hasSearched when user changes the query
+                            if (hasSearched) {
+                                setHasSearched(false);
+                                setSongs([]);
+                            }
+                        }}
                         placeholder="Search for songs..."
                         className="flex-1 bg-black border-[#8C00FF]/30 text-white placeholder-gray-500 focus:border-[#8C00FF] focus:ring-2 focus:ring-[#8C00FF]/50"
                     />
                     <PrimaryButton type="submit" disabled={isSearching || !query.trim()}>
-                        {isSearching ? 'Searching...' : 'Search'}
+                        {isSearching ? (
+                            <div className="flex items-center gap-2">
+                                <span>Searching</span>
+                                <div className="flex items-end gap-1 h-4">
+                                    <div className="w-1 h-3 bg-black rounded animate-pulse" style={{ animationDelay: '0s' }}></div>
+                                    <div className="w-1 h-4 bg-black rounded animate-pulse" style={{ animationDelay: '0.1s' }}></div>
+                                    <div className="w-1 h-3 bg-black rounded animate-pulse" style={{ animationDelay: '0.2s' }}></div>
+                                    <div className="w-1 h-2 bg-black rounded animate-pulse" style={{ animationDelay: '0.3s' }}></div>
+                                </div>
+                            </div>
+                        ) : (
+                            'Search'
+                        )}
                     </PrimaryButton>
                 </div>
             </form>
@@ -251,8 +272,8 @@ export default function SongSearch({ onSongSelect, onSetFavorite, onLike, curren
                 </div>
             )}
 
-            {/* No results message */}
-            {!isSearching && songs.length === 0 && query && (
+            {/* No results message - only show after a search has been performed */}
+            {!isSearching && songs.length === 0 && query && hasSearched && (
                 <div className="text-center py-8 text-gray-400">
                     <p>No songs found</p>
                     <p className="text-sm mt-2">Try a different search term</p>

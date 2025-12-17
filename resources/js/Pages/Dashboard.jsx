@@ -15,14 +15,27 @@ function StatsDisplay({ stats }) {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div className="bg-black/50 border-2 border-[#8C00FF]/30 rounded-lg p-6 text-center transition-all duration-300 hover:border-[#8C00FF]/50 hover:shadow-[0_0_20px_rgba(140,0,255,0.4)]">
+            <div 
+                className="bg-black/50 border-2 rounded-lg p-6 text-center transition-all duration-300"
+                style={{
+                    borderColor: 'rgba(140, 0, 255, 0.3)',
+                }}
+                onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                    e.currentTarget.style.boxShadow = '0 0 20px rgba(140, 0, 255, 0.3)';
+                }}
+                onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                    e.currentTarget.style.boxShadow = 'none';
+                }}
+            >
                 <div 
                     className="text-3xl font-bold text-white mb-2 transition-all duration-300"
                     style={{
                         textShadow: `
                             0 0 10px rgba(140, 0, 255, 0.8),
-                            0 0 20px rgba(140, 0, 255, 0.6),
-                            0 0 30px rgba(140, 0, 255, 0.4)
+                            0 0 20px rgba(140, 0, 255, 0.8),
+                            0 0 30px rgba(140, 0, 255, 0.8)
                         `,
                     }}
                 >
@@ -30,14 +43,27 @@ function StatsDisplay({ stats }) {
                 </div>
                 <p className="text-gray-400 font-bold">Active Users</p>
             </div>
-            <div className="bg-black/50 border-2 border-[#8C00FF]/30 rounded-lg p-6 text-center transition-all duration-300 hover:border-[#8C00FF]/50 hover:shadow-[0_0_20px_rgba(140,0,255,0.4)]">
+            <div 
+                className="bg-black/50 border-2 rounded-lg p-6 text-center transition-all duration-300"
+                style={{
+                    borderColor: 'rgba(140, 0, 255, 0.3)',
+                }}
+                onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                    e.currentTarget.style.boxShadow = '0 0 20px rgba(140, 0, 255, 0.3)';
+                }}
+                onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                    e.currentTarget.style.boxShadow = 'none';
+                }}
+            >
                 <div 
                     className="text-3xl font-bold text-white mb-2 transition-all duration-300"
                     style={{
                         textShadow: `
                             0 0 10px rgba(140, 0, 255, 0.8),
-                            0 0 20px rgba(140, 0, 255, 0.6),
-                            0 0 30px rgba(140, 0, 255, 0.4)
+                            0 0 20px rgba(140, 0, 255, 0.8),
+                            0 0 30px rgba(140, 0, 255, 0.8)
                         `,
                     }}
                 >
@@ -45,14 +71,27 @@ function StatsDisplay({ stats }) {
                 </div>
                 <p className="text-gray-400 font-bold">Songs Discovered</p>
             </div>
-            <div className="bg-black/50 border-2 border-[#8C00FF]/30 rounded-lg p-6 text-center transition-all duration-300 hover:border-[#8C00FF]/50 hover:shadow-[0_0_20px_rgba(140,0,255,0.4)]">
+            <div 
+                className="bg-black/50 border-2 rounded-lg p-6 text-center transition-all duration-300"
+                style={{
+                    borderColor: 'rgba(140, 0, 255, 0.3)',
+                }}
+                onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                    e.currentTarget.style.boxShadow = '0 0 20px rgba(140, 0, 255, 0.3)';
+                }}
+                onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                    e.currentTarget.style.boxShadow = 'none';
+                }}
+            >
                 <div 
                     className="text-3xl font-bold text-white mb-2 transition-all duration-300"
                     style={{
                         textShadow: `
                             0 0 10px rgba(140, 0, 255, 0.8),
-                            0 0 20px rgba(140, 0, 255, 0.6),
-                            0 0 30px rgba(140, 0, 255, 0.4)
+                            0 0 20px rgba(140, 0, 255, 0.8),
+                            0 0 30px rgba(140, 0, 255, 0.8)
                         `,
                     }}
                 >
@@ -237,21 +276,35 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    onFocus={() => query.trim().length >= 2 && setShowSuggestions(true)}
-                    onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
                     placeholder="Search for users..."
-                    className="w-full px-4 py-3 bg-black/50 border-2 border-[#8C00FF]/30 rounded-lg text-white placeholder-gray-500 focus:border-[#8C00FF] focus:ring-2 focus:ring-[#8C00FF]/50 transition-all"
+                    className="w-full px-4 py-3 bg-black/50 border-2 rounded-lg text-white placeholder-gray-500 focus:ring-2 transition-all"
                     style={{
+                        borderColor: 'rgba(140, 0, 255, 0.3)',
                         textShadow: `
                             0 0 10px rgba(140, 0, 255, 0.8),
-                            0 0 20px rgba(140, 0, 255, 0.6)
+                            0 0 20px rgba(140, 0, 255, 0.8)
                         `,
+                    }}
+                    onFocus={(e) => {
+                        e.currentTarget.style.borderColor = '#8C00FF';
+                        e.currentTarget.style.boxShadow = '0 0 0 2px rgba(140, 0, 255, 0.3)';
+                        if (query.trim().length >= 2) setShowSuggestions(true);
+                    }}
+                    onBlur={(e) => {
+                        e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                        e.currentTarget.style.boxShadow = 'none';
+                        setTimeout(() => setShowSuggestions(false), 200);
                     }}
                 />
                 
                 {/* Suggestions Dropdown */}
                 {showSuggestions && suggestions.length > 0 && (
-                    <div className="absolute z-50 w-full mt-2 bg-black/95 border-2 border-[#8C00FF]/50 rounded-lg shadow-lg max-h-64 overflow-y-auto">
+                    <div 
+                        className="absolute z-50 w-full mt-2 bg-black/95 border-2 rounded-lg shadow-lg max-h-64 overflow-y-auto"
+                        style={{
+                            borderColor: 'rgba(140, 0, 255, 0.5)',
+                        }}
+                    >
                         {suggestions.map((user) => (
                             <div
                                 key={user.id}
@@ -260,13 +313,22 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                     setQuery('');
                                     setShowSuggestions(false);
                                 }}
-                                className="p-3 hover:bg-[#8C00FF]/10 cursor-pointer border-b border-[#8C00FF]/20 last:border-b-0 transition-all"
+                                className="p-3 cursor-pointer border-b last:border-b-0 transition-all"
+                                style={{
+                                    borderColor: 'rgba(140, 0, 255, 0.3)',
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'rgba(140, 0, 255, 0.1)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'transparent';
+                                }}
                             >
                                 <div className="flex items-center gap-3">
                                     <div
                                         className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0"
                                         style={{
-                                            background: 'linear-gradient(135deg, #8C00FF, #A033FF)',
+                                            background: `linear-gradient(135deg, #8C00FF, #8C00FF)`,
                                             color: 'white',
                                         }}
                                     >
@@ -278,7 +340,7 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                             style={{
                                                 textShadow: `
                                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                                    0 0 20px rgba(140, 0, 255, 0.6)
+                                                    0 0 20px rgba(140, 0, 255, 0.8)
                                                 `,
                                             }}
                                         >
@@ -306,15 +368,25 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
             <div className="min-h-screen bg-black text-white relative overflow-hidden">
                 {/* Static background */}
                 <div className="absolute inset-0 opacity-5 z-0">
-                    <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#8C00FF] rounded-full blur-3xl animate-pulse"></div>
-                    <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-[#8C00FF] rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+                    <div 
+                        className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full blur-3xl animate-pulse"
+                        style={{ backgroundColor: '#8C00FF' }}
+                    ></div>
+                    <div 
+                        className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] rounded-full blur-3xl animate-pulse" 
+                        style={{ 
+                            animationDelay: '1s',
+                            backgroundColor: '#8C00FF',
+                        }}
+                    ></div>
                 </div>
 
                 {/* Pulsating background light underneath content */}
                 <div 
-                    className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] bg-[#8C00FF] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle z-0"
+                    className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle z-0"
                     style={{
                         transform: 'translate(-50%, -50%)',
+                        backgroundColor: '#8C00FF',
                     }}
                 ></div>
 
@@ -327,10 +399,10 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3),
-                                    0 0 60px rgba(140, 0, 255, 0.2)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8),
+                                    0 0 60px rgba(140, 0, 255, 0.8)
                                 `,
                                 fontFamily: 'Doto, sans-serif',
                             }}
@@ -343,10 +415,10 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                 style={{
                                     textShadow: `
                                         0 0 10px rgba(140, 0, 255, 0.8),
-                                        0 0 20px rgba(140, 0, 255, 0.6),
-                                        0 0 30px rgba(140, 0, 255, 0.4),
-                                        0 0 40px rgba(140, 0, 255, 0.3),
-                                        0 0 60px rgba(140, 0, 255, 0.2)
+                                        0 0 20px rgba(140, 0, 255, 0.8),
+                                        0 0 30px rgba(140, 0, 255, 0.8),
+                                        0 0 40px rgba(140, 0, 255, 0.8),
+                                        0 0 60px rgba(140, 0, 255, 0.8)
                                     `,
                                 }}
                             />
@@ -356,9 +428,9 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         >
@@ -372,14 +444,20 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                     )}
 
                     {/* Main Search Section */}
-                    <div className="bg-black/50 border-2 border-[#8C00FF]/30 rounded-lg p-8 mb-12 shadow-[0_0_20px_rgba(140,0,255,0.3)]">
+                    <div 
+                        className="bg-black/50 border-2 rounded-lg p-8 mb-12"
+                        style={{
+                            borderColor: 'rgba(140, 0, 255, 0.3)',
+                            boxShadow: '0 0 20px rgba(140, 0, 255, 0.3)',
+                        }}
+                    >
                         <h2 
                             className="text-2xl font-bold mb-6 text-white"
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         >
@@ -391,15 +469,28 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         {/* Liked Users Section */}
                         {likedUsers && likedUsers.length > 0 && (
-                            <div className="bg-black/50 border-2 border-[#8C00FF]/30 rounded-lg p-6 transition-all duration-300 hover:border-[#8C00FF]/50 hover:shadow-[0_0_20px_rgba(140,0,255,0.4)]">
+                            <div 
+                                className="bg-black/50 border-2 rounded-lg p-6 transition-all duration-300"
+                                style={{
+                                    borderColor: 'rgba(140, 0, 255, 0.3)',
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                    e.currentTarget.style.boxShadow = '0 0 20px rgba(140, 0, 255, 0.3)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                    e.currentTarget.style.boxShadow = 'none';
+                                }}
+                            >
                                 <div className="flex items-center justify-between mb-4">
                                     <h2 
                                         className="text-xl font-bold text-white"
                                         style={{
                                             textShadow: `
                                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                                0 0 20px rgba(140, 0, 255, 0.6),
-                                                0 0 30px rgba(140, 0, 255, 0.4)
+                                                0 0 20px rgba(140, 0, 255, 0.8),
+                                                0 0 30px rgba(140, 0, 255, 0.8)
                                             `,
                                         }}
                                     >
@@ -410,8 +501,8 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                         style={{
                                             textShadow: `
                                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                                0 0 20px rgba(140, 0, 255, 0.6),
-                                                0 0 30px rgba(140, 0, 255, 0.4)
+                                                0 0 20px rgba(140, 0, 255, 0.8),
+                                                0 0 30px rgba(140, 0, 255, 0.8)
                                             `,
                                         }}
                                     >
@@ -423,15 +514,26 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                         <div
                                             key={user.id}
                                             onClick={() => handleUserSelect(user, null)}
-                                            className="flex items-center gap-3 p-3 bg-black/30 rounded-lg border border-[#8C00FF]/20 hover:border-[#8C00FF]/40 hover:bg-[#8C00FF]/10 hover:shadow-[0_0_15px_rgba(140,0,255,0.3)] cursor-pointer transition-all duration-300 slide-in-left"
+                                            className="flex items-center gap-3 p-3 bg-black/30 rounded-lg border cursor-pointer transition-all duration-300 slide-in-left"
                                             style={{
                                                 animationDelay: `${index * 0.1}s`,
+                                                borderColor: 'rgba(140, 0, 255, 0.3)',
+                                            }}
+                                            onMouseEnter={(e) => {
+                                                e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                                e.currentTarget.style.backgroundColor = 'rgba(140, 0, 255, 0.1)';
+                                                e.currentTarget.style.boxShadow = '0 0 20px rgba(140, 0, 255, 0.3)';
+                                            }}
+                                            onMouseLeave={(e) => {
+                                                e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                                e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+                                                e.currentTarget.style.boxShadow = 'none';
                                             }}
                                         >
                                             <div
                                                 className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0"
                                                 style={{
-                                                    background: 'linear-gradient(135deg, #8C00FF, #A033FF)',
+                                                    background: `linear-gradient(135deg, #8C00FF, #8C00FF)`,
                                                     color: 'white',
                                                 }}
                                             >
@@ -461,7 +563,19 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                 {allLikedUsers && allLikedUsers.length > 3 && (
                                     <button
                                         onClick={() => setShowLikedUsersModal(true)}
-                                        className="mt-4 w-full py-2 bg-[#8C00FF]/20 hover:bg-[#8C00FF]/30 border border-[#8C00FF]/50 text-[#8C00FF] font-bold rounded-lg transition-all"
+                                        className="mt-4 w-full py-2 font-bold rounded-lg transition-all"
+                                        style={{
+                                            backgroundColor: 'rgba(140, 0, 255, 0.1)',
+                                            borderColor: 'rgba(140, 0, 255, 0.5)',
+                                            color: '#8C00FF',
+                                            border: '1px solid',
+                                        }}
+                                        onMouseEnter={(e) => {
+                                            e.currentTarget.style.backgroundColor = 'rgba(140, 0, 255, 0.2)';
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            e.currentTarget.style.backgroundColor = 'rgba(140, 0, 255, 0.1)';
+                                        }}
                                     >
                                         See More ({allLikedUsers.length - 3} more)
                                     </button>
@@ -471,14 +585,27 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                         
                         {/* Empty state if no liked users */}
                         {(!likedUsers || likedUsers.length === 0) && (
-                            <div className="bg-black/50 border-2 border-[#8C00FF]/30 rounded-lg p-6 transition-all duration-300 hover:border-[#8C00FF]/50 hover:shadow-[0_0_20px_rgba(140,0,255,0.4)]">
+                            <div 
+                                className="bg-black/50 border-2 rounded-lg p-6 transition-all duration-300"
+                                style={{
+                                    borderColor: 'rgba(140, 0, 255, 0.3)',
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                    e.currentTarget.style.boxShadow = '0 0 20px rgba(140, 0, 255, 0.3)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                    e.currentTarget.style.boxShadow = 'none';
+                                }}
+                            >
                                 <h2 
                                     className="text-xl font-bold mb-4 text-white"
                                     style={{
                                         textShadow: `
                                             0 0 10px rgba(140, 0, 255, 0.8),
-                                            0 0 20px rgba(140, 0, 255, 0.6),
-                                            0 0 30px rgba(140, 0, 255, 0.4)
+                                            0 0 20px rgba(140, 0, 255, 0.8),
+                                            0 0 30px rgba(140, 0, 255, 0.8)
                                         `,
                                     }}
                                 >
@@ -493,15 +620,28 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
 
                         {/* Recently Viewed Section */}
                         {recentlyViewed.length > 0 && (
-                            <div className="bg-black/50 border-2 border-[#8C00FF]/30 rounded-lg p-6 transition-all duration-300 hover:border-[#8C00FF]/50 hover:shadow-[0_0_20px_rgba(140,0,255,0.4)]">
+                            <div 
+                                className="bg-black/50 border-2 rounded-lg p-6 transition-all duration-300"
+                                style={{
+                                    borderColor: 'rgba(140, 0, 255, 0.3)',
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                    e.currentTarget.style.boxShadow = '0 0 20px rgba(140, 0, 255, 0.3)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                    e.currentTarget.style.boxShadow = 'none';
+                                }}
+                            >
                                 <div className="flex items-center justify-between mb-4">
                                     <h2 
                                         className="text-xl font-bold text-white"
                                         style={{
                                             textShadow: `
                                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                                0 0 20px rgba(140, 0, 255, 0.6),
-                                                0 0 30px rgba(140, 0, 255, 0.4)
+                                                0 0 20px rgba(140, 0, 255, 0.8),
+                                                0 0 30px rgba(140, 0, 255, 0.8)
                                             `,
                                         }}
                                     >
@@ -512,8 +652,8 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                         style={{
                                             textShadow: `
                                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                                0 0 20px rgba(140, 0, 255, 0.6),
-                                                0 0 30px rgba(140, 0, 255, 0.4)
+                                                0 0 20px rgba(140, 0, 255, 0.8),
+                                                0 0 30px rgba(140, 0, 255, 0.8)
                                             `,
                                         }}
                                     >
@@ -525,15 +665,26 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                         <div
                                             key={user.id}
                                             onClick={() => handleUserSelect(user, null)}
-                                            className="flex items-center gap-3 p-3 bg-black/30 rounded-lg border border-[#8C00FF]/20 hover:border-[#8C00FF]/40 hover:bg-[#8C00FF]/10 hover:shadow-[0_0_15px_rgba(140,0,255,0.3)] cursor-pointer transition-all duration-300 slide-in-right"
+                                            className="flex items-center gap-3 p-3 bg-black/30 rounded-lg border cursor-pointer transition-all duration-300 slide-in-right"
                                             style={{
                                                 animationDelay: `${index * 0.1}s`,
+                                                borderColor: 'rgba(140, 0, 255, 0.3)',
+                                            }}
+                                            onMouseEnter={(e) => {
+                                                e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                                e.currentTarget.style.backgroundColor = 'rgba(140, 0, 255, 0.1)';
+                                                e.currentTarget.style.boxShadow = '0 0 20px rgba(140, 0, 255, 0.3)';
+                                            }}
+                                            onMouseLeave={(e) => {
+                                                e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                                e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+                                                e.currentTarget.style.boxShadow = 'none';
                                             }}
                                         >
                                             <div
                                                 className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0"
                                                 style={{
-                                                    background: 'linear-gradient(135deg, #8C00FF, #A033FF)',
+                                                    background: `linear-gradient(135deg, #8C00FF, #8C00FF)`,
                                                     color: 'white',
                                                 }}
                                             >
@@ -545,7 +696,7 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                                     style={{
                                                         textShadow: `
                                                             0 0 10px rgba(140, 0, 255, 0.8),
-                                                            0 0 20px rgba(140, 0, 255, 0.6)
+                                                            0 0 20px rgba(140, 0, 255, 0.8)
                                                         `,
                                                     }}
                                                 >
@@ -579,13 +730,23 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
             {showLikedUsersModal && (
                 <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 backdrop-blur-sm animate-fade-in">
                     <div 
-                        className="relative bg-black border-2 border-[#8C00FF] rounded-lg p-8 max-w-2xl w-full mx-4 shadow-[0_0_50px_rgba(140,0,255,0.5)] animate-modal-slide-in max-h-[80vh] overflow-hidden flex flex-col"
+                        className="relative bg-black border-2 rounded-lg p-8 max-w-2xl w-full mx-4 animate-modal-slide-in max-h-[80vh] overflow-hidden flex flex-col"
+                        style={{
+                            borderColor: '#8C00FF',
+                            boxShadow: '0 0 50px rgba(140, 0, 255, 0.5)',
+                        }}
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Close Button */}
                         <button
                             onClick={() => setShowLikedUsersModal(false)}
-                            className="absolute top-4 right-4 text-gray-400 hover:text-[#8C00FF] transition-colors z-10"
+                            className="absolute top-4 right-4 text-gray-400 transition-colors z-10"
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.color = '#8C00FF';
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.color = 'gray';
+                            }}
                         >
                             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -594,9 +755,10 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
 
                         {/* Header */}
                         <h2 
-                            className="text-2xl font-bold mb-6 text-center text-[#8C00FF]"
+                            className="text-2xl font-bold mb-6 text-center"
                             style={{
-                                textShadow: '0 0 20px rgba(140, 0, 255, 0.5)',
+                                color: '#8C00FF',
+                                textShadow: '0 0 20px rgba(140, 0, 255, 0.8)',
                                 fontFamily: 'Doto, sans-serif',
                             }}
                         >
@@ -612,12 +774,23 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                         handleUserSelect(user, null);
                                         setShowLikedUsersModal(false);
                                     }}
-                                    className="flex items-center gap-3 p-3 bg-black/30 rounded-lg border border-[#8C00FF]/20 hover:border-[#8C00FF]/40 hover:bg-[#8C00FF]/10 cursor-pointer transition-all"
+                                    className="flex items-center gap-3 p-3 bg-black/30 rounded-lg border cursor-pointer transition-all"
+                                    style={{
+                                        borderColor: 'rgba(140, 0, 255, 0.3)',
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                        e.currentTarget.style.backgroundColor = 'rgba(140, 0, 255, 0.1)';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        e.currentTarget.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                        e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+                                    }}
                                 >
                                     <div
                                         className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0"
                                         style={{
-                                            background: 'linear-gradient(135deg, #8C00FF, #A033FF)',
+                                            background: `linear-gradient(135deg, #8C00FF, #8C00FF)`,
                                             color: 'white',
                                         }}
                                     >
@@ -629,7 +802,7 @@ export default function Dashboard({ likedUsers: initialLikedUsers = [], allLiked
                                             style={{
                                                 textShadow: `
                                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                                    0 0 20px rgba(140, 0, 255, 0.6)
+                                                    0 0 20px rgba(140, 0, 255, 0.8)
                                                 `,
                                             }}
                                         >

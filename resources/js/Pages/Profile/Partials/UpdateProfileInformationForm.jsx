@@ -28,9 +28,10 @@ export default function UpdateProfileInformation({
         <section className={className}>
             <header>
                 <h2 
-                    className="text-lg font-medium text-[#8C00FF]"
+                    className="text-lg font-medium"
                     style={{
-                        textShadow: '0 0 15px rgba(140, 0, 255, 0.8), 0 0 30px rgba(140, 0, 255, 0.5)',
+                        color: '#8C00FF',
+                        textShadow: '0 0 15px rgba(140, 0, 255, 0.8), 0 0 30px rgba(140, 0, 255, 0.8)',
                     }}
                 >
                     Profile Information
@@ -47,7 +48,7 @@ export default function UpdateProfileInformation({
 
                     <TextInput
                         id="name"
-                        className="mt-1 block w-full bg-black border-[#8C00FF]/30 text-white placeholder-gray-500 focus:border-[#8C00FF] focus:ring-2 focus:ring-[#8C00FF]/50"
+                        className="mt-1 block w-full"
                         value={data.name}
                         onChange={(e) => setData('name', e.target.value)}
                         required
@@ -64,7 +65,7 @@ export default function UpdateProfileInformation({
                     <TextInput
                         id="email"
                         type="email"
-                        className="mt-1 block w-full bg-black border-[#8C00FF]/30 text-white placeholder-gray-500 focus:border-[#8C00FF] focus:ring-2 focus:ring-[#8C00FF]/50"
+                        className="mt-1 block w-full"
                         value={data.email}
                         onChange={(e) => setData('email', e.target.value)}
                         required

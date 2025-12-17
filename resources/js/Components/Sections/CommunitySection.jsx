@@ -300,13 +300,19 @@ export default function CommunitySection({ communityUsers = [] }) {
         return (
             <section className="snap-start min-h-screen flex items-center justify-center relative bg-black px-4 overflow-hidden">
                 {/* Subtle divider glow line */}
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-[#8C00FF] to-transparent opacity-30"></div>
+                <div 
+                    className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent to-transparent opacity-30"
+                    style={{
+                        background: `linear-gradient(to right, transparent, #8C00FF, transparent)`,
+                    }}
+                ></div>
 
                 {/* Pulsating background light */}
                 <div 
-                    className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] bg-[#8C00FF] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle"
+                    className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle"
                     style={{
                         transform: 'translate(-50%, -50%)',
+                        backgroundColor: '#8C00FF',
                     }}
                 ></div>
 
@@ -316,10 +322,10 @@ export default function CommunitySection({ communityUsers = [] }) {
                         style={{
                             textShadow: `
                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                0 0 20px rgba(140, 0, 255, 0.6),
-                                0 0 30px rgba(140, 0, 255, 0.4),
-                                0 0 40px rgba(140, 0, 255, 0.3),
-                                0 0 60px rgba(140, 0, 255, 0.2)
+                                0 0 20px rgba(140, 0, 255, 0.8),
+                                0 0 30px rgba(140, 0, 255, 0.8),
+                                0 0 40px rgba(140, 0, 255, 0.8),
+                                0 0 60px rgba(140, 0, 255, 0.8)
                             `,
                             fontFamily: 'Doto, sans-serif',
                         }}
@@ -331,9 +337,9 @@ export default function CommunitySection({ communityUsers = [] }) {
                         style={{
                             textShadow: `
                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                0 0 20px rgba(140, 0, 255, 0.6),
-                                0 0 30px rgba(140, 0, 255, 0.4),
-                                0 0 40px rgba(140, 0, 255, 0.3)
+                                0 0 20px rgba(140, 0, 255, 0.8),
+                                0 0 30px rgba(140, 0, 255, 0.8),
+                                0 0 40px rgba(140, 0, 255, 0.8)
                             `,
                         }}
                     >
@@ -351,13 +357,19 @@ export default function CommunitySection({ communityUsers = [] }) {
             style={{ minHeight: 'calc(100vh + 200px)' }}
         >
             {/* Subtle divider glow line */}
-            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-[#8C00FF] to-transparent opacity-30"></div>
+            <div 
+                className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent to-transparent opacity-30"
+                style={{
+                    background: `linear-gradient(to right, transparent, #8C00FF, transparent)`,
+                }}
+            ></div>
 
             {/* Pulsating background light */}
             <div 
-                className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] bg-[#8C00FF] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle"
+                className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle"
                 style={{
                     transform: 'translate(-50%, -50%)',
+                    backgroundColor: '#8C00FF',
                 }}
             ></div>
 
@@ -369,10 +381,10 @@ export default function CommunitySection({ communityUsers = [] }) {
                         style={{
                             textShadow: `
                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                0 0 20px rgba(140, 0, 255, 0.6),
-                                0 0 30px rgba(140, 0, 255, 0.4),
-                                0 0 40px rgba(140, 0, 255, 0.3),
-                                0 0 60px rgba(140, 0, 255, 0.2)
+                                0 0 20px rgba(140, 0, 255, 0.8),
+                                0 0 30px rgba(140, 0, 255, 0.8),
+                                0 0 40px rgba(140, 0, 255, 0.8),
+                                0 0 60px rgba(140, 0, 255, 0.8)
                             `,
                             fontFamily: 'Doto, sans-serif',
                         }}
@@ -384,9 +396,9 @@ export default function CommunitySection({ communityUsers = [] }) {
                         style={{
                             textShadow: `
                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                0 0 20px rgba(140, 0, 255, 0.6),
-                                0 0 30px rgba(140, 0, 255, 0.4),
-                                0 0 40px rgba(140, 0, 255, 0.3)
+                                0 0 20px rgba(140, 0, 255, 0.8),
+                                0 0 30px rgba(140, 0, 255, 0.8),
+                                0 0 40px rgba(140, 0, 255, 0.8)
                             `,
                         }}
                     >
@@ -446,9 +458,9 @@ export default function CommunitySection({ communityUsers = [] }) {
                         style={{
                             textShadow: `
                                 0 0 10px rgba(140, 0, 255, 0.8),
-                                0 0 20px rgba(140, 0, 255, 0.6),
-                                0 0 30px rgba(140, 0, 255, 0.4),
-                                0 0 40px rgba(140, 0, 255, 0.3)
+                                0 0 20px rgba(140, 0, 255, 0.8),
+                                0 0 30px rgba(140, 0, 255, 0.8),
+                                0 0 40px rgba(140, 0, 255, 0.8)
                             `,
                         }}
                     >
@@ -494,12 +506,13 @@ function CommunityUserCard({
                                 <div
                                     className={`absolute -inset-1 rounded-lg transition-all duration-300 ${
                                         isActive
-                                            ? 'bg-[#8C00FF] opacity-75 blur-xl scale-105'
-                                            : 'bg-[#8C00FF] opacity-0 blur-md'
+                                            ? 'opacity-75 blur-xl scale-105'
+                                            : 'opacity-0 blur-md'
                                     }`}
                                     style={{
+                                        backgroundColor: '#8C00FF',
                                         boxShadow: isActive
-                                            ? '0 0 30px rgba(140, 0, 255, 0.8), 0 0 60px rgba(140, 0, 255, 0.5)'
+                                            ? '0 0 50px rgba(140, 0, 255, 0.5)'
                                             : 'none',
                                     }}
                                 />
@@ -508,13 +521,24 @@ function CommunityUserCard({
                                 <div
                                     className={`relative bg-black/80 border-2 rounded-lg p-6 transition-all duration-300 ${
                                         isActive
-                                            ? 'border-[#8C00FF] scale-105'
-                                            : 'border-[#8C00FF]/30 hover:border-[#8C00FF]/60'
+                                            ? 'scale-105'
+                                            : ''
                                     }`}
                                     style={{
+                                        borderColor: isActive ? '#8C00FF' : 'rgba(140, 0, 255, 0.3)',
                                         boxShadow: isActive
-                                            ? '0 0 20px rgba(140, 0, 255, 0.6), inset 0 0 20px rgba(140, 0, 255, 0.1)'
-                                            : '0 0 10px rgba(140, 0, 255, 0.2)',
+                                            ? '0 0 50px rgba(140, 0, 255, 0.5)'
+                                            : '0 0 20px rgba(140, 0, 255, 0.3)',
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        if (!isActive) {
+                                            e.target.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                        }
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        if (!isActive) {
+                                            e.target.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                        }
                                     }}
                                 >
                                     {/* User Info */}
@@ -522,7 +546,7 @@ function CommunityUserCard({
                                         <div
                                             className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg"
                                             style={{
-                                                background: 'linear-gradient(135deg, #8C00FF, #A033FF)',
+                                                background: `linear-gradient(135deg, #8C00FF, #8C00FF)`,
                                                 color: 'white',
                                                 textShadow: '0 0 10px rgba(255, 255, 255, 0.5)',
                                             }}
@@ -544,9 +568,9 @@ function CommunityUserCard({
                                         </div>
                                         {isPlaying && (
                                             <div className="flex gap-1">
-                                                <div className="w-1 h-4 bg-[#8C00FF] rounded animate-pulse" style={{ animationDelay: '0s' }}></div>
-                                                <div className="w-1 h-6 bg-[#8C00FF] rounded animate-pulse" style={{ animationDelay: '0.1s' }}></div>
-                                                <div className="w-1 h-4 bg-[#8C00FF] rounded animate-pulse" style={{ animationDelay: '0.2s' }}></div>
+                                                <div className="w-1 h-4 rounded animate-pulse" style={{ animationDelay: '0s', backgroundColor: '#8C00FF' }}></div>
+                                                <div className="w-1 h-6 rounded animate-pulse" style={{ animationDelay: '0.1s', backgroundColor: '#8C00FF' }}></div>
+                                                <div className="w-1 h-4 rounded animate-pulse" style={{ animationDelay: '0.2s', backgroundColor: '#8C00FF' }}></div>
                                             </div>
                                         )}
                                     </div>
@@ -559,12 +583,13 @@ function CommunityUserCard({
                                                 alt={song.title}
                                                 className={`w-20 h-20 rounded-lg object-cover border-2 transition-all duration-300 ${
                                                     isActive
-                                                        ? 'border-[#8C00FF] scale-110'
-                                                        : 'border-[#8C00FF]/30'
+                                                        ? 'scale-110'
+                                                        : ''
                                                 }`}
                                                 style={{
+                                                    borderColor: isActive ? '#8C00FF' : 'rgba(140, 0, 255, 0.3)',
                                                     boxShadow: isActive
-                                                        ? '0 0 20px rgba(140, 0, 255, 0.6)'
+                                                        ? '0 0 20px rgba(140, 0, 255, 0.3)'
                                                         : 'none',
                                                 }}
                                             />
@@ -589,7 +614,12 @@ function CommunityUserCard({
 
                                     {/* Favorite Song Note */}
                                     {user.favoriteSongNote && (
-                                        <div className="mt-3 pt-3 border-t border-[#8C00FF]/20">
+                                        <div 
+                                            className="mt-3 pt-3 border-t"
+                                            style={{
+                                                borderColor: 'rgba(140, 0, 255, 0.3)',
+                                            }}
+                                        >
                                             <p className="text-xs text-gray-400 italic">
                                                 "{user.favoriteSongNote}"
                                             </p>
@@ -598,19 +628,42 @@ function CommunityUserCard({
 
                                     {/* Audio Preview with Overlay or Spotify Link */}
                                     {song.preview_url && !previewFailed[user.id] ? (
-                                        <div className="mt-3 pt-3 border-t border-[#8C00FF]/20">
+                                        <div 
+                                            className="mt-3 pt-3 border-t"
+                                            style={{
+                                                borderColor: 'rgba(140, 0, 255, 0.3)',
+                                            }}
+                                        >
                                             {/* Glassmorphism Overlay with Custom Player */}
-                                            <div className="relative bg-gradient-to-br from-black/60 to-black/80 backdrop-blur-md rounded-lg border border-[#8C00FF]/40 p-3 hover:border-[#8C00FF]/60 transition-all">
+                                            <div 
+                                                className="relative bg-gradient-to-br from-black/60 to-black/80 backdrop-blur-md rounded-lg border p-3 transition-all"
+                                                style={{
+                                                    borderColor: 'rgba(140, 0, 255, 0.3)',
+                                                }}
+                                                onMouseEnter={(e) => {
+                                                    e.target.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                                }}
+                                                onMouseLeave={(e) => {
+                                                    e.target.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                                }}
+                                            >
                                                 {/* Play/Pause Indicator and Progress */}
                                                 <div className="flex items-center gap-3">
                                                     {/* Play/Pause Icon */}
-                                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#8C00FF]/30 border border-[#8C00FF]/50 flex items-center justify-center">
+                                                    <div 
+                                                        className="flex-shrink-0 w-8 h-8 rounded-full border flex items-center justify-center"
+                                                        style={{
+                                                            backgroundColor: 'rgba(140, 0, 255, 0.1)',
+                                                            borderColor: 'rgba(140, 0, 255, 0.5)',
+                                                            color: '#8C00FF',
+                                                        }}
+                                                    >
                                                         {isPlaying ? (
-                                                            <svg className="w-4 h-4 text-[#8C00FF]" fill="currentColor" viewBox="0 0 24 24">
+                                                            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                                                 <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
                                                             </svg>
                                                         ) : (
-                                                            <svg className="w-4 h-4 text-[#8C00FF] ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                                            <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                                                                 <path d="M8 5v14l11-7z"/>
                                                             </svg>
                                                         )}
@@ -618,10 +671,19 @@ function CommunityUserCard({
                                                     
                                                     {/* Progress Bar */}
                                                     <div className="flex-1">
-                                                        <div className="h-1.5 bg-black/50 rounded-full overflow-hidden border border-[#8C00FF]/20">
+                                                        <div 
+                                                            className="h-1.5 bg-black/50 rounded-full overflow-hidden border"
+                                                            style={{
+                                                                borderColor: 'rgba(140, 0, 255, 0.3)',
+                                                            }}
+                                                        >
                                                             <div 
-                                                                className="h-full bg-gradient-to-r from-[#8C00FF] to-[#A033FF] transition-all duration-100 shadow-sm shadow-[#8C00FF]/50"
-                                                                style={{ width: `${progress || 0}%` }}
+                                                                className="h-full transition-all duration-100 shadow-sm"
+                                                                style={{ 
+                                                                    width: `${progress || 0}%`,
+                                                                    background: `linear-gradient(to right, #8C00FF, #8C00FF)`,
+                                                                    boxShadow: '0 0 20px rgba(140, 0, 255, 0.3)',
+                                                                }}
                                                             />
                                                         </div>
                                                         <p className="text-xs text-gray-400 mt-1 text-center">
@@ -632,10 +694,26 @@ function CommunityUserCard({
                                             </div>
                                         </div>
                                     ) : (song.preview_url && previewFailed) || (song.external_url || song.api_id) ? (
-                                        <div className="mt-3 pt-3 border-t border-[#8C00FF]/20">
+                                        <div 
+                                            className="mt-3 pt-3 border-t"
+                                            style={{
+                                                borderColor: 'rgba(140, 0, 255, 0.3)',
+                                            }}
+                                        >
                                             {/* Fallback: Spotify Embed */}
                                             {song.external_url || song.api_id ? (
-                                                <div className="relative bg-gradient-to-br from-black/60 to-black/80 backdrop-blur-md rounded-lg border border-[#8C00FF]/40 p-3 hover:border-[#8C00FF]/60 transition-all">
+                                                <div 
+                                                    className="relative bg-gradient-to-br from-black/60 to-black/80 backdrop-blur-md rounded-lg border p-3 transition-all"
+                                                    style={{
+                                                        borderColor: 'rgba(140, 0, 255, 0.3)',
+                                                    }}
+                                                    onMouseEnter={(e) => {
+                                                        e.target.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                                                    }}
+                                                    onMouseLeave={(e) => {
+                                                        e.target.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                                                    }}
+                                                >
                                                     <p className="text-xs text-gray-400 mb-2 text-center">
                                                         {previewFailed ? 'Preview unavailable - Using Spotify player' : 'Preview not available'}
                                                     </p>
@@ -648,7 +726,12 @@ function CommunityUserCard({
                                                     </div>
                                                 </div>
                                             ) : (
-                                                <div className="mt-3 pt-3 border-t border-[#8C00FF]/20">
+                                                <div 
+                                                    className="mt-3 pt-3 border-t"
+                                                    style={{
+                                                        borderColor: 'rgba(140, 0, 255, 0.3)',
+                                                    }}
+                                                >
                                                     <p className="text-xs text-gray-500 mb-2 text-center">
                                                         Preview not available
                                                     </p>
@@ -656,7 +739,16 @@ function CommunityUserCard({
                                                         href={song.external_url || `https://open.spotify.com/track/${song.api_id}`}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="block text-center text-[#8C00FF] hover:text-[#A033FF] transition-colors text-sm"
+                                                        className="block text-center transition-colors text-sm"
+                                                        style={{
+                                                            color: '#8C00FF',
+                                                        }}
+                                                        onMouseEnter={(e) => {
+                                                            e.target.style.color = 'rgba(140, 0, 255, 0.5)';
+                                                        }}
+                                                        onMouseLeave={(e) => {
+                                                            e.target.style.color = '#8C00FF';
+                                                        }}
                                                     >
                                                         Listen on Spotify →
                                                     </a>
@@ -664,7 +756,12 @@ function CommunityUserCard({
                                             )}
                                         </div>
                                     ) : (
-                                        <div className="mt-3 pt-3 border-t border-[#8C00FF]/20">
+                                        <div 
+                                            className="mt-3 pt-3 border-t"
+                                            style={{
+                                                borderColor: 'rgba(140, 0, 255, 0.3)',
+                                            }}
+                                        >
                                             <p className="text-xs text-gray-500 text-center">
                                                 No preview available
                                             </p>

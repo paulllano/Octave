@@ -48,9 +48,10 @@ export default function UpdatePasswordForm({ className = '' }) {
         <section className={className}>
             <header>
                 <h2 
-                    className="text-lg font-medium text-[#8C00FF]"
+                    className="text-lg font-medium"
                     style={{
-                        textShadow: '0 0 15px rgba(140, 0, 255, 0.8), 0 0 30px rgba(140, 0, 255, 0.5)',
+                        color: '#8C00FF',
+                        textShadow: '0 0 15px rgba(140, 0, 255, 0.8), 0 0 30px rgba(140, 0, 255, 0.8)',
                     }}
                 >
                     Update Password
@@ -77,7 +78,7 @@ export default function UpdatePasswordForm({ className = '' }) {
                             setData('current_password', e.target.value)
                         }
                         type="password"
-                        className="mt-1 block w-full bg-black border-[#8C00FF]/30 text-white placeholder-gray-500 focus:border-[#8C00FF] focus:ring-2 focus:ring-[#8C00FF]/50"
+                        className="mt-1 block w-full"
                         autoComplete="current-password"
                     />
 
@@ -96,7 +97,7 @@ export default function UpdatePasswordForm({ className = '' }) {
                         value={data.password}
                         onChange={(e) => setData('password', e.target.value)}
                         type="password"
-                        className="mt-1 block w-full bg-black border-[#8C00FF]/30 text-white placeholder-gray-500 focus:border-[#8C00FF] focus:ring-2 focus:ring-[#8C00FF]/50"
+                        className="mt-1 block w-full"
                         autoComplete="new-password"
                     />
 
@@ -116,7 +117,7 @@ export default function UpdatePasswordForm({ className = '' }) {
                             setData('password_confirmation', e.target.value)
                         }
                         type="password"
-                        className="mt-1 block w-full bg-black border-[#8C00FF]/30 text-white placeholder-gray-500 focus:border-[#8C00FF] focus:ring-2 focus:ring-[#8C00FF]/50"
+                        className="mt-1 block w-full"
                         autoComplete="new-password"
                     />
 

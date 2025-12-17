@@ -29,10 +29,26 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+        
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user ? [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'favoriteSong' => $user->favoriteSong ? [
+                        'id' => $user->favoriteSong->id,
+                        'title' => $user->favoriteSong->title,
+                        'artist' => $user->favoriteSong->artist,
+                        'album' => $user->favoriteSong->album,
+                        'image_url' => $user->favoriteSong->image_url,
+                        'preview_url' => $user->favoriteSong->preview_url,
+                        'external_url' => $user->favoriteSong->external_url,
+                        'api_id' => $user->favoriteSong->api_id,
+                    ] : null,
+                ] : null,
             ],
         ];
     }

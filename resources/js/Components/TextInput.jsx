@@ -21,9 +21,23 @@ export default forwardRef(function TextInput(
             {...props}
             type={type}
             className={
-                'rounded-md border-[#8C00FF]/30 bg-black/50 text-white placeholder-gray-500 shadow-sm focus:border-[#8C00FF] focus:ring-2 focus:ring-[#8C00FF]/50 ' +
+                'rounded-md bg-black/50 text-white placeholder-gray-500 shadow-sm focus:ring-2 ' +
                 className
             }
+            style={{
+                borderColor: 'rgba(140, 0, 255, 0.3)',
+                ...props.style,
+            }}
+            onFocus={(e) => {
+                e.target.style.borderColor = '#8C00FF';
+                e.target.style.boxShadow = '0 0 0 2px rgba(140, 0, 255, 0.3)';
+                if (props.onFocus) props.onFocus(e);
+            }}
+            onBlur={(e) => {
+                e.target.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                e.target.style.boxShadow = 'none';
+                if (props.onBlur) props.onBlur(e);
+            }}
             ref={localRef}
         />
     );

@@ -1,5 +1,5 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import SongSearch from '@/Components/SongSearch';
@@ -111,6 +111,8 @@ export default function Music({ favoriteSong, favoriteSongNote, likedSongs }) {
             } else {
                 await axios.post(route('songs.favorite'), { song_id: song.id });
                 setCurrentFavoriteSong(song);
+                // Reload page data to update theme immediately
+                router.reload({ only: ['favoriteSong'] });
             }
         } catch (error) {
             console.error('Error setting favorite song:', error);
@@ -174,11 +176,29 @@ export default function Music({ favoriteSong, favoriteSongNote, likedSongs }) {
             <Head title="Profile - Music" />
 
             <div className="min-h-screen bg-black text-white relative overflow-hidden">
-                {/* Background */}
+                {/* Static background */}
                 <div className="absolute inset-0 opacity-5 z-0">
-                    <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#8C00FF] rounded-full blur-3xl animate-pulse"></div>
-                    <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-[#8C00FF] rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+                    <div 
+                        className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full blur-3xl animate-pulse"
+                        style={{ backgroundColor: '#8C00FF' }}
+                    ></div>
+                    <div 
+                        className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] rounded-full blur-3xl animate-pulse" 
+                        style={{ 
+                            animationDelay: '1s',
+                            backgroundColor: '#8C00FF',
+                        }}
+                    ></div>
                 </div>
+
+                {/* Pulsating background light underneath content */}
+                <div 
+                    className="absolute top-1/2 left-1/2 w-full max-w-6xl h-[80%] rounded-full blur-3xl pointer-events-none animate-pulse-glow-subtle z-0"
+                    style={{
+                        transform: 'translate(-50%, -50%)',
+                        backgroundColor: '#8C00FF',
+                    }}
+                ></div>
 
                 {/* Main Content */}
                 <div className="relative z-10 px-6 py-12 max-w-5xl mx-auto">
@@ -189,10 +209,10 @@ export default function Music({ favoriteSong, favoriteSongNote, likedSongs }) {
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3),
-                                    0 0 60px rgba(140, 0, 255, 0.2)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8),
+                                    0 0 60px rgba(140, 0, 255, 0.8)
                                 `,
                                 fontFamily: 'Doto, sans-serif',
                             }}
@@ -205,10 +225,10 @@ export default function Music({ favoriteSong, favoriteSongNote, likedSongs }) {
                                 style={{
                                     textShadow: `
                                         0 0 10px rgba(140, 0, 255, 0.8),
-                                        0 0 20px rgba(140, 0, 255, 0.6),
-                                        0 0 30px rgba(140, 0, 255, 0.4),
-                                        0 0 40px rgba(140, 0, 255, 0.3),
-                                        0 0 60px rgba(140, 0, 255, 0.2)
+                                        0 0 20px rgba(140, 0, 255, 0.8),
+                                        0 0 30px rgba(140, 0, 255, 0.8),
+                                        0 0 40px rgba(140, 0, 255, 0.8),
+                                        0 0 60px rgba(140, 0, 255, 0.8)
                                     `,
                                 }}
                             />
@@ -218,9 +238,9 @@ export default function Music({ favoriteSong, favoriteSongNote, likedSongs }) {
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         >
@@ -240,14 +260,20 @@ export default function Music({ favoriteSong, favoriteSongNote, likedSongs }) {
                     </div>
 
                     {/* Favorite Song Section */}
-                    <div className="bg-black/50 border-2 border-[#8C00FF]/30 rounded-lg p-6 mb-8 shadow-[0_0_20px_rgba(140,0,255,0.3)]">
+                    <div 
+                        className="bg-black/50 border-2 rounded-lg p-6 mb-8"
+                        style={{
+                            borderColor: 'rgba(140, 0, 255, 0.3)',
+                            boxShadow: '0 0 20px rgba(140, 0, 255, 0.3)',
+                        }}
+                    >
                         <h2 
                             className="text-2xl font-bold text-white mb-6"
                             style={{
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8)
                                 `,
                             }}
                         >
@@ -274,9 +300,10 @@ export default function Music({ favoriteSong, favoriteSongNote, likedSongs }) {
 
                     {/* Liked Songs Section */}
                     <div
-                        className="border-2 rounded-lg p-6 shadow-[0_0_20px_rgba(140,0,255,0.15)] transition-all duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)]"
+                        className="border-2 rounded-lg p-6 transition-all duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)]"
                         style={{
-                            borderColor: displayedColors.length ? `rgba(255,255,255,0.18)` : 'rgba(140,0,255,0.3)',
+                            borderColor: displayedColors.length ? `rgba(255,255,255,0.18)` : 'rgba(140, 0, 255, 0.3)',
+                            boxShadow: displayedColors.length ? '0 0 20px rgba(255,255,255,0.15)' : '0 0 20px rgba(140, 0, 255, 0.3)',
                             background: displayedColors.length
                                 ? `
                                     radial-gradient(circle at 20% 20%, rgba(${displayedColors[0]?.match(/\d+/g)?.join(',') || '140,0,255'},0.35), transparent 55%),
@@ -297,8 +324,8 @@ export default function Music({ favoriteSong, favoriteSongNote, likedSongs }) {
                                 style={{
                                     textShadow: `
                                         0 0 10px rgba(140, 0, 255, 0.8),
-                                        0 0 20px rgba(140, 0, 255, 0.6),
-                                        0 0 30px rgba(140, 0, 255, 0.4)
+                                        0 0 20px rgba(140, 0, 255, 0.8),
+                                        0 0 30px rgba(140, 0, 255, 0.8)
                                     `,
                                 }}
                             >

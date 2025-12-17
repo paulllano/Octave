@@ -67,10 +67,20 @@ export default function AudioBarsBackground({ barCount = 20, className = '' }) {
                 const baseOpacity = 0.6 * fadeInOut; // Fade in/out (base at 60% when visible)
                 const maxOpacity = 0.8 * fadeInOut; // Fade in/out (max at 80% when visible)
 
-                // Purple color (#8C00FF = rgb(140, 0, 255))
-                const r = 140;
-                const g = 0;
-                const b = 255;
+                // Get primary color from CSS variable
+                let primaryColor = '#8C00FF'; // Default purple
+                if (typeof window !== 'undefined' && document && document.documentElement) {
+                    try {
+                        primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim() || '#8C00FF';
+                    } catch (e) {
+                        // Fall back to default if getComputedStyle fails
+                        primaryColor = '#8C00FF';
+                    }
+                }
+                const hex = primaryColor.replace('#', '');
+                const r = parseInt(hex.substr(0, 2), 16);
+                const g = parseInt(hex.substr(2, 2), 16);
+                const b = parseInt(hex.substr(4, 2), 16);
 
                 // Draw pixelated bars (top and bottom symmetric)
                 const pixelHeight = Math.floor(barHeight / pixelSize) * pixelSize;

@@ -15,14 +15,24 @@ export default function AuthenticatedLayout({ header, children }) {
         <div className="min-h-screen bg-black">
             <nav className="navbar-glass navbar-pulse-glow relative z-50">
                 {/* Animated Gradient Border */}
-                <div className="navbar-gradient-border"></div>
+                <div 
+                    className="navbar-gradient-border"
+                    style={{
+                        background: `linear-gradient(90deg, 
+                            rgba(140, 0, 255, 0) 0%, 
+                            rgba(140, 0, 255, 0.5) 25%, 
+                            rgba(140, 0, 255, 1) 50%, 
+                            rgba(140, 0, 255, 0.5) 75%, 
+                            rgba(140, 0, 255, 0) 100%)`,
+                    }}
+                ></div>
                 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-16 justify-between">
                         <div className="flex">
                             <div className="flex shrink-0 items-center">
                                 <Link href="/">
-                                    <ApplicationLogo className="block h-9 w-auto fill-current text-[#8C00FF]" />
+                                    <ApplicationLogo className="block h-9 w-auto fill-current" />
                                 </Link>
                             </div>
 
@@ -49,15 +59,18 @@ export default function AuthenticatedLayout({ header, children }) {
                                         <span className="inline-flex rounded-md">
                                             <button
                                                 type="button"
-                                                className="inline-flex items-center rounded-md border border-[#8C00FF]/50 bg-black/50 px-3 py-2 text-sm font-bold leading-4 text-white transition duration-150 ease-in-out hover:bg-[#8C00FF]/10 focus:outline-none"
+                                                className="inline-flex items-center rounded-md border bg-black/50 px-3 py-2 text-sm font-bold leading-4 text-white transition duration-150 ease-in-out focus:outline-none"
                                                 style={{
+                                                    borderColor: 'rgba(140, 0, 255, 0.5)',
                                                     textShadow: `
                                                         0 0 10px rgba(140, 0, 255, 0.8),
-                                                        0 0 20px rgba(140, 0, 255, 0.6),
-                                                        0 0 30px rgba(140, 0, 255, 0.4),
-                                                        0 0 40px rgba(140, 0, 255, 0.3)
+                                                        0 0 20px rgba(140, 0, 255, 0.8),
+                                                        0 0 30px rgba(140, 0, 255, 0.8),
+                                                        0 0 40px rgba(140, 0, 255, 0.8)
                                                     `,
                                                 }}
+                                                onMouseEnter={(e) => e.target.style.backgroundColor = 'rgba(140, 0, 255, 0.1)'}
+                                                onMouseLeave={(e) => e.target.style.backgroundColor = 'rgba(0, 0, 0, 0.5)'}
                                             >
                                                 {user.name}
 
@@ -80,6 +93,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                     <Dropdown.Content>
                                         <Dropdown.Link
                                             href={route('profile.edit')}
+                                            glowColor="purple"
                                         >
                                             Settings
                                         </Dropdown.Link>
@@ -87,6 +101,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                             href={route('logout')}
                                             method="post"
                                             as="button"
+                                            glowColor="red"
                                         >
                                             Log Out
                                         </Dropdown.Link>
@@ -102,7 +117,22 @@ export default function AuthenticatedLayout({ header, children }) {
                                         (previousState) => !previousState,
                                     )
                                 }
-                                className="inline-flex items-center justify-center rounded-md p-2 text-[#8C00FF] transition duration-150 ease-in-out hover:bg-[#8C00FF]/10 hover:text-white focus:bg-[#8C00FF]/10 focus:text-white focus:outline-none"
+                                className="inline-flex items-center justify-center rounded-md p-2 transition duration-150 ease-in-out hover:text-white focus:text-white focus:outline-none"
+                                style={{
+                                    color: '#8C00FF',
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.target.style.backgroundColor = 'rgba(140, 0, 255, 0.1)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.target.style.backgroundColor = 'transparent';
+                                }}
+                                onFocus={(e) => {
+                                    e.target.style.backgroundColor = 'rgba(140, 0, 255, 0.1)';
+                                }}
+                                onBlur={(e) => {
+                                    e.target.style.backgroundColor = 'transparent';
+                                }}
                             >
                                 <svg
                                     className="h-6 w-6"
@@ -159,16 +189,16 @@ export default function AuthenticatedLayout({ header, children }) {
                         </ResponsiveNavLink>
                     </div>
 
-                    <div className="border-t border-[#8C00FF]/30 pb-1 pt-4">
+                    <div className="border-t pb-1 pt-4" style={{ borderColor: 'rgba(140, 0, 255, 0.3)' }}>
                         <div className="px-4">
                             <div 
                                 className="text-base font-bold text-white"
                                 style={{
                                     textShadow: `
                                         0 0 10px rgba(140, 0, 255, 0.8),
-                                        0 0 20px rgba(140, 0, 255, 0.6),
-                                        0 0 30px rgba(140, 0, 255, 0.4),
-                                        0 0 40px rgba(140, 0, 255, 0.3)
+                                        0 0 20px rgba(140, 0, 255, 0.8),
+                                        0 0 30px rgba(140, 0, 255, 0.8),
+                                        0 0 40px rgba(140, 0, 255, 0.8)
                                     `,
                                 }}
                             >

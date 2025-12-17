@@ -32,19 +32,55 @@ export default function Home({ canLogin, canRegister, communityUsers }) {
                 {auth?.user ? (
                     <div className="relative">
                         {/* Indicator dot - always visible */}
-                        <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#8C00FF] rounded-full animate-pulse shadow-[0_0_10px_rgba(140,0,255,0.8)] group-hover:scale-150 group-hover:shadow-[0_0_20px_rgba(140,0,255,1)] transition-all duration-300"></div>
+                        <div 
+                            className="absolute -top-1 -right-1 w-3 h-3 rounded-full animate-pulse transition-all duration-300 pointer-events-none"
+                            style={{
+                                backgroundColor: '#8C00FF',
+                                boxShadow: '0 0 10px rgba(140, 0, 255, 0.8)',
+                            }}
+                            onMouseEnter={(e) => {
+                                e.target.style.transform = 'scale(1.5)';
+                                e.target.style.boxShadow = '0 0 20px rgba(140, 0, 255, 1)';
+                            }}
+                            onMouseLeave={(e) => {
+                                e.target.style.transform = 'scale(1)';
+                                e.target.style.boxShadow = '0 0 10px rgba(140, 0, 255, 0.8)';
+                            }}
+                        ></div>
                         {/* Subtle glow outline - always visible */}
-                        <div className="absolute inset-0 rounded-md border-2 border-[#8C00FF]/20 group-hover:border-[#8C00FF]/60 transition-all duration-300 pointer-events-none"></div>
+                        <div 
+                            className="absolute inset-0 rounded-md border-2 transition-all duration-300 pointer-events-none"
+                            style={{
+                                borderColor: 'rgba(140, 0, 255, 0.3)',
+                            }}
+                            onMouseEnter={(e) => {
+                                e.target.style.borderColor = 'rgba(140, 0, 255, 0.5)';
+                            }}
+                            onMouseLeave={(e) => {
+                                e.target.style.borderColor = 'rgba(140, 0, 255, 0.3)';
+                            }}
+                        ></div>
                         <Link
                             href={route('dashboard')}
-                            className="opacity-0 group-hover:opacity-100 transform scale-95 group-hover:scale-100 px-6 py-2 bg-[#8C00FF] text-white font-bold text-base rounded-md hover:bg-[#A033FF] transition-all duration-300 shadow-[0_0_20px_rgba(140,0,255,0.5)] hover:shadow-[0_0_30px_rgba(140,0,255,0.7)] pointer-events-none group-hover:pointer-events-auto relative z-10"
+                            className="opacity-0 group-hover:opacity-100 transform scale-95 group-hover:scale-100 px-6 py-2 text-white font-bold text-base rounded-md transition-all duration-300 pointer-events-none group-hover:pointer-events-auto relative z-10"
                             style={{
+                                backgroundColor: '#8C00FF',
                                 textShadow: `
                                     0 0 10px rgba(140, 0, 255, 0.8),
-                                    0 0 20px rgba(140, 0, 255, 0.6),
-                                    0 0 30px rgba(140, 0, 255, 0.4),
-                                    0 0 40px rgba(140, 0, 255, 0.3)
+                                    0 0 20px rgba(140, 0, 255, 0.8),
+                                    0 0 30px rgba(140, 0, 255, 0.8),
+                                    0 0 40px rgba(140, 0, 255, 0.8)
                                 `,
+                                boxShadow: '0 0 20px rgba(140, 0, 255, 0.3)',
+                            }}
+                            onMouseEnter={(e) => {
+                                const rgb = getComputedStyle(document.documentElement).getPropertyValue('--primary-rgb');
+                                e.target.style.backgroundColor = `rgba(${rgb}, 0.9)`;
+                                e.target.style.boxShadow = '0 0 50px rgba(140, 0, 255, 0.5)';
+                            }}
+                            onMouseLeave={(e) => {
+                                e.target.style.backgroundColor = '#8C00FF';
+                                e.target.style.boxShadow = '0 0 20px rgba(140, 0, 255, 0.3)';
                             }}
                         >
                             Dashboard
@@ -58,14 +94,30 @@ export default function Home({ canLogin, canRegister, communityUsers }) {
                                     setAuthMode('login');
                                     setShowAuthModal(true);
                                 }}
-                                className="px-6 py-2 bg-[#8C00FF] text-white font-bold text-base rounded-md hover:bg-[#A033FF] transition-all duration-300 shadow-[0_0_20px_rgba(140,0,255,0.5)] hover:shadow-[0_0_30px_rgba(140,0,255,0.7)]"
+                                className="px-6 py-2 text-white font-bold text-base rounded-md transition-all duration-300"
                                 style={{
+                                    backgroundColor: auth?.user ? '#8C00FF' : '#8C00FF',
                                     textShadow: `
-                                        0 0 10px rgba(140, 0, 255, 0.8),
-                                        0 0 20px rgba(140, 0, 255, 0.6),
-                                        0 0 30px rgba(140, 0, 255, 0.4),
-                                        0 0 40px rgba(140, 0, 255, 0.3)
+                                        0 0 10px ${auth?.user ? 'rgba(140, 0, 255, 0.8)' : 'rgba(140, 0, 255, 0.8)'},
+                                        0 0 20px ${auth?.user ? 'rgba(140, 0, 255, 0.8)' : 'rgba(140, 0, 255, 0.6)'},
+                                        0 0 30px ${auth?.user ? 'rgba(140, 0, 255, 0.8)' : 'rgba(140, 0, 255, 0.4)'},
+                                        0 0 40px ${auth?.user ? 'rgba(140, 0, 255, 0.8)' : 'rgba(140, 0, 255, 0.3)'}
                                     `,
+                                    boxShadow: auth?.user ? '0 0 20px rgba(140, 0, 255, 0.3)' : '0 0 20px rgba(140, 0, 255, 0.5)',
+                                }}
+                                onMouseEnter={(e) => {
+                                    if (auth?.user) {
+                                        const rgb = getComputedStyle(document.documentElement).getPropertyValue('--primary-rgb');
+                                        e.target.style.backgroundColor = `rgba(${rgb}, 0.9)`;
+                                        e.target.style.boxShadow = '0 0 50px rgba(140, 0, 255, 0.5)';
+                                    } else {
+                                        e.target.style.backgroundColor = '#A033FF';
+                                        e.target.style.boxShadow = '0 0 30px rgba(140, 0, 255, 0.7)';
+                                    }
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.target.style.backgroundColor = auth?.user ? '#8C00FF' : '#8C00FF';
+                                    e.target.style.boxShadow = auth?.user ? '0 0 20px rgba(140, 0, 255, 0.3)' : '0 0 20px rgba(140, 0, 255, 0.5)';
                                 }}
                             >
                                 Login
@@ -77,14 +129,24 @@ export default function Home({ canLogin, canRegister, communityUsers }) {
                                     setAuthMode('register');
                                     setShowAuthModal(true);
                                 }}
-                                className="px-6 py-2 bg-transparent border-2 border-[#8C00FF] text-white font-bold text-base rounded-md hover:bg-[#8C00FF]/10 transition-all duration-300 shadow-[0_0_20px_rgba(140,0,255,0.3)] hover:shadow-[0_0_30px_rgba(140,0,255,0.5)]"
+                                className="px-6 py-2 bg-transparent border-2 text-white font-bold text-base rounded-md transition-all duration-300"
                                 style={{
+                                    borderColor: auth?.user ? '#8C00FF' : '#8C00FF',
                                     textShadow: `
-                                        0 0 10px rgba(140, 0, 255, 0.8),
-                                        0 0 20px rgba(140, 0, 255, 0.6),
-                                        0 0 30px rgba(140, 0, 255, 0.4),
-                                        0 0 40px rgba(140, 0, 255, 0.3)
+                                        0 0 10px ${auth?.user ? 'rgba(140, 0, 255, 0.8)' : 'rgba(140, 0, 255, 0.8)'},
+                                        0 0 20px ${auth?.user ? 'rgba(140, 0, 255, 0.8)' : 'rgba(140, 0, 255, 0.6)'},
+                                        0 0 30px ${auth?.user ? 'rgba(140, 0, 255, 0.8)' : 'rgba(140, 0, 255, 0.4)'},
+                                        0 0 40px ${auth?.user ? 'rgba(140, 0, 255, 0.8)' : 'rgba(140, 0, 255, 0.3)'}
                                     `,
+                                    boxShadow: auth?.user ? '0 0 20px rgba(140, 0, 255, 0.3)' : '0 0 20px rgba(140, 0, 255, 0.3)',
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.target.style.backgroundColor = auth?.user ? 'rgba(140, 0, 255, 0.1)' : 'rgba(140, 0, 255, 0.1)';
+                                    e.target.style.boxShadow = auth?.user ? '0 0 50px rgba(140, 0, 255, 0.5)' : '0 0 30px rgba(140, 0, 255, 0.5)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.target.style.backgroundColor = 'transparent';
+                                    e.target.style.boxShadow = auth?.user ? '0 0 20px rgba(140, 0, 255, 0.3)' : '0 0 20px rgba(140, 0, 255, 0.3)';
                                 }}
                             >
                                 Register

@@ -105,8 +105,17 @@ export default function HeroSection() {
         >
             {/* Subtle background effects */}
             <div className="absolute inset-0 opacity-5">
-                <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#8C00FF] rounded-full blur-3xl animate-pulse"></div>
-                <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-[#8C00FF] rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+                <div 
+                    className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full blur-3xl animate-pulse"
+                    style={{ backgroundColor: '#8C00FF' }}
+                ></div>
+                <div 
+                    className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] rounded-full blur-3xl animate-pulse" 
+                    style={{ 
+                        animationDelay: '1s',
+                        backgroundColor: '#8C00FF',
+                    }}
+                ></div>
             </div>
 
             {/* Audio Bars Background - Behind OCTAVE */}
